@@ -19,3 +19,14 @@ All tests were run in Packet Tracer 9.x against the saved topology. Each result 
 | T13 | Branch A LAN | `ipconfig` on a branch PC; ping HQ server and an HQ PC | Address `10.1.40.x`, replies | Pass |
 | T14 | Branch A calls | Branch to HQ, HQ to branch, local branch call | All connect | Pass |
 | T15 | Branch B calls | Branch B to HQ, HQ to Branch B, Branch B to Branch A, Branch A to Branch B, local | All connect | Pass |
+
+
+## Evidence
+
+### T01: core EtherChannel
+
+![show etherchannel summary on hq-core-01 showing Po1 in use with both members bundled](../screenshots/etherchannel-summary.png)
+
+### T02: access uplink failover
+
+![hq-core-02 Gi1/0/3 link down, circled, while hq-acc-fin-01 continues on its other uplink](../screenshots/uplink-failover.png)
