@@ -11,6 +11,7 @@ A multi-site enterprise voice network built in Cisco Packet Tracer. It has a red
 - Two HQ edge routers and two provider routers running OSPF
 - Two branches (Sales, Support), each with a primary and a backup WAN path through different providers
 - A numbered dial plan across all three sites
+- A simulated public telephone network (PSTN) reachable from every site
 
 ## Topology
 
@@ -25,6 +26,7 @@ A multi-site enterprise voice network built in Cisco Packet Tracer. It has a red
 | WAN | Providers | `isp-01`, `isp-02` (3650-24PS used as routers) |
 | Branch A (Sales) | Router, switch | `br-a-rtr-01` (2811), `br-a-sw-01` (2960-24TT) |
 | Branch B (Support) | Router, switch | `br-b-rtr-01` (2811), `br-b-sw-01` (2960-24TT) |
+| PSTN (simulated) | Carrier | `pstn-01` (2811), `pstn-sw-01` (2960-24TT), one IP phone |
 
 Each department and branch has three IP phones, three PCs and one printer. Phones use a PC pass-through port, so one switch port carries both.
 
@@ -39,6 +41,7 @@ The full plan is in [docs/addressing-plan.md](docs/addressing-plan.md). In short
 | 3xxx | HQ ICT |
 | 4xxx | Branch A (Sales) |
 | 5xxx | Branch B (Support) |
+| 6xxx | Simulated PSTN |
 
 ## Design
 
@@ -59,6 +62,7 @@ Faults hit during the build, with symptom, method, root cause and fix, are in [d
 - `hq-cme-01` is a single call controller for HQ. Losing it stops HQ telephony; branches keep working on their own routers.
 - The voice-VLAN ACL filters traffic entering from the three HQ data VLANs only. Traffic arriving from the WAN is not filtered.
 - The provider routers are 3650 switches running routed ports, used to get enough Gigabit interfaces.
+- The PSTN is one router with one phone, attached to `isp-01` only. The simulator cannot strip an access code from the dialled number on a VoIP dial-peer, so the carrier is reached with a 6xxx prefix instead of a 9 access code.
 - QoS is not applied.
 
 ## Reproducing
