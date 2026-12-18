@@ -19,7 +19,9 @@ All tests were run in Packet Tracer 9.x against the saved topology. Each result 
 | T13 | Branch A LAN | `ipconfig` on a branch PC; ping HQ server and an HQ PC | Address `10.1.40.x`, replies | Pass |
 | T14 | Branch A calls | Branch to HQ, HQ to branch, local branch call | All connect | Pass |
 | T15 | Branch B calls | Branch B to HQ, HQ to Branch B, Branch B to Branch A, Branch A to Branch B, local | All connect | Pass |
-
+| T16 | PSTN routing | `show ip ospf neighbor` on `pstn-01`; ping `10.0.50.10` from `pstn-01`; ping `10.255.0.31` from `hq-cme-01` | One FULL neighbour (`isp-01`), both pings reply | Pass |
+| T17 | Calls to the PSTN | `6001` dialled from an HQ phone, a Branch A phone and a Branch B phone | PSTN phone rings and the call connects | Pass |
+| T18 | Calls from the PSTN | PSTN phone dials an HQ, a Branch A and a Branch B extension | Each call connects | Pass |
 
 ## Evidence
 

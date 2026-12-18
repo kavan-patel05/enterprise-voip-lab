@@ -45,3 +45,27 @@
 **Fix.** Used `fastEthernet 0/0`. Checked `show ip interface brief` for the real names before configuring any new device.
 
 **Verification.** The interface came up with the intended address.
+
+## 5. IP phone stays at "Configuring VLAN"
+
+**Symptom.** The PSTN phone showed "Configuring VLAN" and received no address. `show ip dhcp binding` on `pstn-01` was empty.
+
+**Method.** Confirmed the DHCP pool was correct and the router interface was up. Checked the MAC table on the new switch.
+
+**Root cause.** The phone was cabled directly to the router. It waits for a switch to tell it which voice VLAN to use and never got an answer.
+
+**Fix.** Placed a switch between the router and the phone, then restarted the phone.
+
+**Verification.** The phone registered and displayed its number.
+
+## 6. Calls to the carrier return "unknown number"
+
+**Symptom.** Dialling the carrier number from an HQ phone gave an unknown-number message, while calls between all other sites worked.
+
+**Method.** Confirmed the dial-peer on `hq-cme-01` and the route to the carrier loopback. Gave the carrier phone a temporary four-digit number with a matching dial-peer. Also tried calling in the other direction from the carrier phone.
+
+**Findings.** The temporary four-digit number connected, so the route and signalling from HQ to the carrier work. The simulator rejected `forward-digits`, so the 9 access code could not be removed from the dialled number. An eight-digit number starting with 9 did not connect even when the carrier number matched it. Calls from the carrier phone needed dial-peers on `pstn-01` for each site.
+
+**Fix.** Carrier number set to 6001 with a `6...` dial-peer on every site router, and dial-peers added on `pstn-01` for 1xxx to 5xxx.
+
+**Verification.** Calls to 6001 connect from HQ and both branches, and calls from the carrier phone connect to all three sites.
