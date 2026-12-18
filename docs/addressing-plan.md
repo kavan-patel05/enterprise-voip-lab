@@ -61,6 +61,7 @@ DHCP pools on `hq-srv-01` start at .20 in each user subnet. The voice pool carri
 | `hq-core-02` | 10.255.0.12/32 |
 | `isp-01` | 10.255.0.101/32 |
 | `isp-02` | 10.255.0.102/32 |
+| `pstn-01` | 10.255.0.31/32 |
 | `br-a-rtr-01` | 10.255.0.21/32 |
 | `br-b-rtr-01` | 10.255.0.22/32 |
 
@@ -79,6 +80,16 @@ DHCP pools on `hq-srv-01` start at .20 in each user subnet. The voice pool carri
 | Branch A backup (`isp-02`, cost 100) | 172.16.0.16/30 | .17 isp, .18 branch |
 | Branch B primary (`isp-02`) | 172.16.0.20/30 | .21 isp, .22 branch |
 | Branch B backup (`isp-01`, cost 100) | 172.16.0.24/30 | .25 isp, .26 branch |
+| `isp-01` to `pstn-01` | 172.16.0.28/30 | .29 isp, .30 pstn |
+
+## Simulated PSTN
+
+| Item | Value |
+|---|---|
+| Phone network | 198.51.100.0/24 (reserved documentation range), router .1, DHCP from .20 |
+| Carrier number | 6001 |
+| Dial-peers on each site router | `6...` to 10.255.0.31 |
+| Dial-peers on `pstn-01` | `1...`, `2...`, `3...` to 10.0.100.10; `4...` to 10.255.0.21; `5...` to 10.255.0.22 |
 
 ## Key cabling
 
@@ -93,3 +104,6 @@ DHCP pools on `hq-srv-01` start at .20 in each user subnet. The voice pool carri
 | `hq-edge-02` Gi0/2 | `isp-02` Gi1/0/1 |
 | `isp-01` Gi1/0/24 | `isp-02` Gi1/0/24 |
 | `hq-cme-01` Fa0/0 | `hq-acc-srv-01` Fa0/3 (voice VLAN) |
+| `isp-01` Gi1/0/4 | `pstn-01` Fa0/0 |
+| `pstn-01` Fa0/1 | `pstn-sw-01` Fa0/1 |
+| PSTN phone | `pstn-sw-01` Fa0/2 |

@@ -59,3 +59,13 @@ VTP is transparent, native VLAN 999 is unused for data, unused ports are shut an
 ## Hardware
 
 The 2911 does not support `telephony-service` in Packet Tracer, so it is used only as an edge router. The call controllers are 2811 routers, with an NM-1FE-TX module added on the branches for a third port. The provider devices are 3650 switches with routed ports, to get enough Gigabit interfaces.
+
+## Simulated carrier
+
+The public telephone network is represented by `pstn-01`, a router with its own call control and one phone, attached to `isp-01` over a /30. It advertises its phone network and its loopback into OSPF, so call audio can travel directly between the phones from any site.
+
+Every site router has a dial-peer for the 6xxx range that points at the carrier's loopback. `pstn-01` has dial-peers back to HQ and both branches, so a call placed from the carrier phone reaches any site.
+
+I first tried a 9 access code with the digit stripped before the call reached the carrier. The simulator does not accept `forward-digits` on VoIP dial-peers, and an eight-digit number beginning with 9 did not connect even when the carrier number was changed to match. A four-digit number did connect, so the carrier uses the 6xxx range. I did not isolate why the longer number fails.
+
+The PSTN phone sits behind a small switch. Cabled directly to the router, the phone stayed at "Configuring VLAN" and never registered.
